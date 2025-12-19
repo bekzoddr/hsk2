@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HSK 2 Chinese Vocabulary Trainer</title>
+    <link rel="stylesheet" href="./styles/styles.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Poppins:wght@300;400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="logo">
+          <i class="fas fa-language"></i>
+          <h1>HSK 2 Vocabulary Trainer</h1>
+        </div>
+        <div class="mode-toggle">
+          <button id="theme-toggle" class="theme-btn">
+            <i class="fas fa-moon"></i> Dark Mode
+          </button>
+        </div>
+      </header>
+
+      <main class="main-content">
+        <div class="sidebar">
+          <div class="stats">
+            <h3><i class="fas fa-chart-line"></i> Progress</h3>
+            <div class="stat-item">
+              <span>Total Words</span>
+              <span id="total-words">0</span>
+            </div>
+            <div class="stat-item">
+              <span>Reviewed</span>
+              <span id="reviewed-words">0</span>
+            </div>
+            <div class="stat-item">
+              <span>Today's Progress</span>
+              <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="categories">
+            <h3><i class="fas fa-tags"></i> Categories</h3>
+            <div class="category-list" id="category-list">
+              <!-- Categories will be populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Updated settings section in index.html -->
+          <div class="settings">
+            <h3><i class="fas fa-cog"></i> Settings</h3>
+            <div class="setting-item">
+              <label for="audio-toggle">
+                <input type="checkbox" id="audio-toggle" checked />
+                <span>Auto-play audio</span>
+              </label>
+            </div>
+            <div class="setting-item">
+              <label for="show-hanzi">
+                <input type="checkbox" id="show-hanzi" checked />
+                <span>Show Hanzi first</span>
+              </label>
+            </div>
+            <!-- Add this new setting item -->
+            <div class="setting-item">
+              <label for="hide-hanzi">
+                <input type="checkbox" id="hide-hanzi" />
+                <span>Hide hanzi</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="content-area">
+          <div class="mode-selector">
+            <div class="mode-tabs">
+              <button class="mode-tab active" data-mode="flashcards">
+                <i class="fas fa-layer-group"></i> Flashcards
+              </button>
+              <button class="mode-tab" data-mode="cards-view">
+                <i class="fas fa-th-large"></i> Cards View
+              </button>
+              <button class="mode-tab" data-mode="quiz">
+                <i class="fas fa-question-circle"></i> Quiz
+              </button>
+            </div>
+
+            <div class="controls">
+              <button id="shuffle-btn" class="control-btn">
+                <i class="fas fa-random"></i> Shuffle
+              </button>
+              <button id="reset-btn" class="control-btn">
+                <i class="fas fa-redo"></i> Reset
+              </button>
+            </div>
+          </div>
+
+          <!-- Flashcards Mode -->
+          <div class="mode-content active" id="flashcards-mode">
+            <div class="flashcard-container">
+              <div class="flashcard" id="flashcard">
+                <div class="flashcard-front">
+                  <div class="card-header">
+                    <span class="card-category" id="card-category">Family</span>
+                    <span class="card-number" id="card-number">1/150</span>
+                  </div>
+                  <div class="card-content">
+                    <div class="hanzi-display" id="hanzi-display">爸爸</div>
+                    <div class="pinyin-display" id="pinyin-display">bàba</div>
+                    <div class="meaning-display" id="meaning-display">
+                      father
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    <button class="audio-btn" id="audio-btn">
+                      <i class="fas fa-volume-up"></i> Pronounce
+                    </button>
+                    <button class="flip-btn" id="flip-btn">
+                      <i class="fas fa-sync-alt"></i> Show Answer
+                    </button>
+                  </div>
+                </div>
+                <div class="flashcard-back">
+                  <div class="card-header">
+                    <span class="card-category" id="back-category">Family</span>
+                    <span class="card-number" id="back-number">1/150</span>
+                  </div>
+                  <div class="card-content">
+                    <div class="hanzi-display large">爸爸</div>
+                    <div class="pinyin-display">bàba</div>
+                    <div class="meaning-display">father</div>
+                    <div class="example-sentence">
+                      <p><strong>Example:</strong> 我爸爸是医生。</p>
+                      <p><em>Wǒ bàba shì yīshēng.</em></p>
+                      <p>My father is a doctor.</p>
+                    </div>
+                  </div>
+                  <div class="card-footer">
+                    <button class="audio-btn" id="back-audio-btn">
+                      <i class="fas fa-volume-up"></i> Pronounce
+                    </button>
+                    <button class="flip-btn" id="back-flip-btn">
+                      <i class="fas fa-undo"></i> Flip Back
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flashcard-nav">
+                <button id="prev-btn" class="nav-btn">
+                  <i class="fas fa-chevron-left"></i> Previous
+                </button>
+                <div class="card-rating">
+                  <span>Rate your knowledge:</span>
+                  <div class="rating-stars">
+                    <i class="fas fa-star" data-rating="1"></i>
+                    <i class="fas fa-star" data-rating="2"></i>
+                    <i class="fas fa-star" data-rating="3"></i>
+                    <i class="fas fa-star" data-rating="4"></i>
+                    <i class="fas fa-star" data-rating="5"></i>
+                  </div>
+                </div>
+                <button id="next-btn" class="nav-btn">
+                  Next <i class="fas fa-chevron-right"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cards View Mode -->
+          <div class="mode-content" id="cards-view-mode">
+            <div class="cards-view-header">
+              <div class="search-box">
+                <i class="fas fa-search"></i>
+                <input
+                  type="text"
+                  id="search-input"
+                  placeholder="Search words..."
+                />
+              </div>
+              <div class="filter-options">
+                <select id="category-filter">
+                  <option value="all">All Categories</option>
+                </select>
+                <button id="sort-btn" class="filter-btn">
+                  <i class="fas fa-sort-alpha-down"></i> Sort A-Z
+                </button>
+              </div>
+            </div>
+            <div class="cards-grid" id="cards-grid">
+              <!-- Vocabulary cards will be populated by JavaScript -->
+            </div>
+          </div>
+
+          <!-- Quiz Mode -->
+          <div class="mode-content" id="quiz-mode">
+            <div class="quiz-container">
+              <div class="quiz-header">
+                <h2>Vocabulary Quiz</h2>
+                <div class="quiz-stats">
+                  <span
+                    >Question <span id="quiz-current">1</span>/<span
+                      id="quiz-total"
+                      >10</span
+                    ></span
+                  >
+                  <span>Score: <span id="quiz-score">0</span></span>
+                </div>
+              </div>
+              <div class="quiz-question">
+                <p id="quiz-question-text">What is the meaning of this word?</p>
+                <div class="quiz-hanzi" id="quiz-hanzi">爸爸</div>
+                <div class="quiz-pinyin" id="quiz-pinyin">bàba</div>
+              </div>
+              <div class="quiz-options" id="quiz-options">
+                <!-- Options will be populated by JavaScript -->
+              </div>
+              <div class="quiz-feedback" id="quiz-feedback"></div>
+              <div class="quiz-controls">
+                <button id="start-quiz" class="quiz-btn">Start Quiz</button>
+                <button id="next-question" class="quiz-btn" disabled>
+                  Next Question
+                </button>
+                <button
+                  id="restart-quiz"
+                  class="quiz-btn"
+                  style="display: none"
+                >
+                  Restart Quiz
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        <p>
+          HSK 2 Vocabulary Trainer • 150 essential words for Chinese learners
+        </p>
+        <p class="footer-links">
+          <span>Study Mode: <span id="current-mode">Flashcards</span></span>
+          <span>Words Shown: <span id="words-shown">150</span></span>
+        </p>
+      </footer>
+    </div>
+
+    <!-- Audio element for pronunciation -->
+    <audio id="pronunciation-audio"></audio>
+
+    <script src="./js/script.js"></script>
+  </body>
+</html>
